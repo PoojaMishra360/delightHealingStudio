@@ -39,9 +39,9 @@ const sessions = [
 ];
 
 const paymentOptions = [
-  { method: 'PhonePe', value: '+91 98765 43210' },
-  { method: 'Google Pay', value: '+91 98765 43210' },
-  { method: 'UPI ID', value: 'delighthealing@upi' },
+  { method: 'PhonePe', value: '+91 98604 02012' },
+  { method: 'Google Pay', value: '+91 98604 02012' },
+  { method: 'UPI ID', value: 'aonemarketing220-1@okicici' },
 ];
 
 const initialAuthForm = { email: '', password: '' };
@@ -53,7 +53,10 @@ export default function App() {
   const [registerStatus, setRegisterStatus] = useState('');
   const [loginStatus, setLoginStatus] = useState('');
 
-  const appointmentLink = useMemo(() => 'https://wa.me/919876543210?text=Hi%20Delight%20Healing%20Studio,%20I%20want%20to%20book%20an%20appointment.', []);
+  const appointmentLink = useMemo(
+    () => 'https://wa.me/919860402012?text=Hi%20Delight%20Healing%20Studio,%20I%20want%20to%20book%20an%20appointment.',
+    [],
+  );
 
   const handleRegisterChange = (event) => {
     setRegisterData((prev) => ({ ...prev, [event.target.name]: event.target.value }));
@@ -94,15 +97,31 @@ export default function App() {
   return (
     <div className="page">
       <header className="hero">
-        <p className="tag">Holistic Wellness • Energy Balance • Inner Calm</p>
-        <h1>Delight Healing Studio</h1>
+        <p className="tag">Delight Healing Studio • Professional Wellness Care</p>
+        <h1>Transform Your Mind, Body & Energy</h1>
         <p className="hero-copy">
-          Experience powerful pranic-inspired healing, emotional cleansing, and chakra alignment to restore harmony in your life.
+          Experience premium pranic-inspired healing, emotional cleansing, and chakra alignment in a calm, professional,
+          and supportive environment.
         </p>
-        <a className="appointment-btn" href={appointmentLink} target="_blank" rel="noreferrer">
-          Take Appointment
-        </a>
+        <div className="hero-actions">
+          <a className="appointment-btn" href={appointmentLink} target="_blank" rel="noreferrer">
+            Book Appointment on WhatsApp
+          </a>
+          <p className="hero-contact">Appointments & WhatsApp: +91 98604 02012</p>
+        </div>
       </header>
+
+      <section className="contact-strip" aria-label="Quick contact details">
+        <p>
+          <strong>Payment Number:</strong> +91 98604 02012
+        </p>
+        <p>
+          <strong>UPI:</strong> aonemarketing220-1@okicici
+        </p>
+        <p>
+          <strong>WhatsApp Appointments:</strong> +91 98604 02012
+        </p>
+      </section>
 
       <nav className="nav-tabs" aria-label="Primary">
         {[
@@ -127,7 +146,8 @@ export default function App() {
           <section className="panel">
             <h2>Welcome to Your Healing Journey</h2>
             <p>
-              Our sessions are designed to gently clear energetic blockages, elevate emotional resilience, and support your overall well-being.
+              Our professionally guided sessions are designed to clear energetic blockages, strengthen emotional resilience,
+              and support long-term personal well-being.
             </p>
             <div className="photo-grid">
               {healingPhotos.map((photo) => (
@@ -196,7 +216,7 @@ export default function App() {
         {activePage === 'sessions' && (
           <section className="panel">
             <h2>Healing Sessions</h2>
-            <p>Choose your preferred session and confirm payment via PhonePe, Google Pay, or UPI.</p>
+            <p>Choose your preferred session and confirm payment via PhonePe, Google Pay, or direct UPI transfer.</p>
             <div className="session-grid">
               {sessions.map((session) => (
                 <article key={session.title} className="session-card">
@@ -212,7 +232,7 @@ export default function App() {
             </div>
 
             <div className="payment-card">
-              <h3>Payment Options (No Stripe)</h3>
+              <h3>Payment Options</h3>
               <ul>
                 {paymentOptions.map((option) => (
                   <li key={option.method}>
@@ -220,7 +240,7 @@ export default function App() {
                   </li>
                 ))}
               </ul>
-              <p>After payment, please share screenshot on WhatsApp for confirmation.</p>
+              <p>After payment, please share the payment screenshot on WhatsApp (+91 98604 02012) for confirmation.</p>
             </div>
           </section>
         )}
